@@ -7,7 +7,23 @@
     <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
-    <h1>Kindly Act Generator</h1>
+    <header>
+      <h1>Kindly Act Generator</h1>
+    </header>
+    <main>
+      <form id="kindness-form">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Who will you be kind to? Example: a neighbour"
+          autofocus
+          required
+          autocomplete="off"
+        />
+        <input type="submit" value="Give me a challenge" />
+      </form>
+      <div id="challenge"></div>
+    </main>
     <footer>
       This was coded by
       <a href="https://github.com/rashidahnamusisi" target="_blank"
