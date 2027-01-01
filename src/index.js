@@ -2,7 +2,7 @@ function generateChallenge(event) {
   event.preventDefault();
 
   let instructionsInput = document.querySelector("#userInput");
-  let apiKey = " te4o013a479eb762903da5e536e66f2a  ";
+  let apiKey = "te4o013a479eb762903da5e536e66f2a";
   let context =
     "You are a creative and thoughtful kindness challenge generator. You create practical, meaningful and original acts of kindness that people can easily perform in everyday life.";
   let prompt = `Generate one unique and thoughtful act of kindness for ${instructionsInput.value}. Make it specific, practical, encouraging and easy to accomplish. Give only the challenge.`;
