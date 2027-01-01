@@ -15,8 +15,6 @@ function generateChallenge(event) {
   ];
 
   let randomChallenge = Math.floor(Math.random() * challenges.length);
-
-  // TYPEWRITER EFFECT STARTS HERE
   challenge.innerHTML = "";
 
   new Typewriter("#challenge", {
