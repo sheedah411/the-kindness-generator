@@ -1,32 +1,44 @@
 function generateChallenge(event) {
   event.preventDefault();
 
-  let userInput = document.querySelector("#userInput");
-  let challenge = document.querySelector("#challenge");
+  let instructionsInput = document.querySelector("#userInput");
 
-  let person = userInput.value;
+  let api = "";
+  te4o013a479eb762903da5e536e66f2a;
+  let context =
+    "You are a creative and thoughtful kindness challenge generator. Your purpose is to inspire people to perform small, meaningful acts of kindness in their everyday lives. Your suggestions should be practical, warm, original and easy to accomplish.";
+  let prompt = `Generate two unique and thoughtful acts of kindness for ${instructionsInput.value}. Make it practical, specific, encouraging and easy to do. Avoid generic suggestions. Give only the kindness challenge, without an introduction.`;
+  let apiUrl =
+    "   https://api.shecodes.io/ai/v1/generate?prompt={prompt}&context={context}&key={key}                       ";
 
-  let challenges = [
-    `Give a sincere compliment to ${person}.`,
-    `Check on ${person} and ask how their day is going.`,
-    `Do something thoughtful to make ${person} smile.`,
-    `Send ${person} a kind and encouraging message.`,
-    `Offer to help ${person} with something today.`,
-  ];
+  console.log("Generating kindness challenge");
+  console.log(prompt);
+  console.log(context);
 
-  let randomChallenge = Math.floor(Math.random() * challenges.length);
-  challenge.innerHTML = "";
+  axios
+    .get(apiUrl)
+    .then(displayChallenge)
+    .catch(function (error) {
+      console.log(error);
+
+      document.querySelector("#challenge").innerHTML =
+        "Sorry, we couldn't generate your challenge. Please try again.";
+    });
+}
+
+function displayChallenge(response) {
+  let challengeElement = document.querySelector("#challenge");
+
+  challengeElement.innerHTML = "";
 
   new Typewriter("#challenge", {
-    strings: challenges[randomChallenge],
+    strings: response.data,
     autoStart: true,
     delay: 40,
     cursor: "",
   });
 }
 
-// Find the kindness form
 let kindnessForm = document.querySelector("#kindness-form");
 
-// Listen for form submission
 kindnessForm.addEventListener("submit", generateChallenge);
