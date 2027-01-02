@@ -3,10 +3,15 @@ function generateChallenge(event) {
 
   let instructionsInput = document.querySelector("#instructions");
   let challengeInput = document.querySelector("#challenge");
+  let submitButton = document.querySelector(".submit-button");
   if (instructionsInput.value.trim() === "") {
     challengeElement.innerHTML = "Please tell us who you'd like to be kind to.";
     return;
   }
+
+  challengeElement.innerHTML = "Creating your kindness challenge...";
+  submitButton.disabled = true;
+  submitButton.value = "Creating your challenge...";
 
   let apiKey = "te4o013a479eb762903da5e536e66f2a";
   let context =
@@ -14,20 +19,16 @@ function generateChallenge(event) {
   let prompt = `Generate one unique and thoughtful act of kindness for ${instructionsInput.value}. Make it specific, practical, encouraging and easy to accomplish. Give only the challenge.`;
   let apiUrl = `https://api.shecodes.io/ai/v1/generate?prompt=${encodeURIComponent(prompt)}&context=${encodeURIComponent(context)}&key=${encodeURIComponent(apiKey)}`;
 
-  console.log("Generating kindness challenge");
-  console.log(prompt);
-  console.log(context);
-
-  let challengeElement = document.querySelector("#challenge");
-
-  challengeElement.innerHTML = "Creating your kindness challenge...";
-
-  let submitButton = document.querySelector(".submit-button");
-
-  submitButton.disabled = true;
-  submitButton.value = "Creating your challenge...";
+  console.log("Generating kindness challenge...");
 
   axios.get(apiUrl).then(displayChallenge);
+  then(displayChallenge).catch(function (error) {
+    console.log(error);
+    challengeElement.innerHTML =
+      "Sorry, there was an error generating your challenge. Please try again.";
+    submitButton.disabled = false;
+    submitButton.value = "Give me a challenge";
+  });
 }
 
 function displayChallenge(response) {
