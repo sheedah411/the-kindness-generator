@@ -16,6 +16,11 @@ function generateChallenge(event) {
 
   challengeElement.innerHTML = "Creating your kindness challenge...";
 
+  let submitButton = document.querySelector(".submit-button");
+
+  submitButton.disabled = true;
+  submitButton.value = "Creating your challenge...";
+
   axios.get(apiUrl).then(displayChallenge);
 }
 
@@ -30,6 +35,11 @@ function displayChallenge(response) {
     delay: 40,
     cursor: "",
   });
+
+  let submitButton = document.querySelector(".submit-button");
+
+  submitButton.disabled = false;
+  submitButton.value = "Give me a challenge";
 }
 
 let kindnessForm = document.querySelector("#kindness-form");
