@@ -88,6 +88,8 @@ submit-button {
   margin-top: 25px;
   text-align: center;
   min-height: 30px;
+  box-shadow: 0 4px 15px rgba(82, 107, 88, 0.08);
+  transition: all 0.3s ease;
 }
 .challenge-box p {
   font-size: 17px;
