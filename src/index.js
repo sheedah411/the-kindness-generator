@@ -1,7 +1,7 @@
 function generateChallenge(event) {
   event.preventDefault();
 
-  let instructionsInput = document.querySelector("#instructions");
+  let instructionsInput = document.querySelector("#userInput");
   let challengeInput = document.querySelector("#challenge");
   let submitButton = document.querySelector(".submit-button");
   if (instructionsInput.value.trim() === "") {
