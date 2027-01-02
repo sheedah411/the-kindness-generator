@@ -12,6 +12,10 @@ function generateChallenge(event) {
   console.log(prompt);
   console.log(context);
 
+  let challengeElement = document.querySelector("#challenge");
+
+  challengeElement.innerHTML = "Creating your kindness challenge...";
+
   axios.get(apiUrl).then(displayChallenge);
 }
 
