@@ -2,7 +2,7 @@ function generateChallenge(event) {
   event.preventDefault();
 
   let instructionsInput = document.querySelector("#userInput");
-  let challengeInput = document.querySelector("#challenge");
+  let challengeElement = document.querySelector("#challenge");
   let submitButton = document.querySelector(".submit-button");
   if (instructionsInput.value.trim() === "") {
     challengeElement.innerHTML = "Please tell us who you'd like to be kind to.";
@@ -21,14 +21,16 @@ function generateChallenge(event) {
 
   console.log("Generating kindness challenge...");
 
-  axios.get(apiUrl).then(displayChallenge);
-  then(displayChallenge).catch(function (error) {
-    console.log(error);
-    challengeElement.innerHTML =
-      "Sorry, there was an error generating your challenge. Please try again.";
-    submitButton.disabled = false;
-    submitButton.value = "Give me a challenge";
-  });
+  axios
+    .get(apiUrl)
+    .then(displayChallenge)
+    .catch(function (error) {
+      console.log(error);
+      challengeElement.innerHTML =
+        "Sorry, there was an error generating your challenge. Please try again.";
+      submitButton.disabled = false;
+      submitButton.value = "Give me a challenge";
+    });
 }
 
 function displayChallenge(response) {
