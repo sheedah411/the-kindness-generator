@@ -76,14 +76,18 @@ submit-button {
   transform: translateY(-2px);
 }
 .challenge-box {
-  padding: 24px;
+  padding: 25px;
   font-size: 18px;
   line-height: 1.8;
   color: #526b58;
-  background-color: #ffffff;
+  background-color: #f1f5ef;
   border-left: 4px solid #d8a7a7;
   border-radius: 12px;
   box-shadow: 0px 6px 25px rgba(82, 107, 88, 0.06);
+  border: 1px solid #dce6d9;
+  margin-top: 25px;
+  text-align: center;
+  min-height: 30px;
 }
 .challenge-box:empty {
   display: none;
@@ -101,12 +105,20 @@ footer a {
   color: #b77f83;
   font-weight: bold;
 }
+@media (max-width: 600px) {
+  .container {
+    margin: 40px auto;
+  }
+}
 h1 {
   font: size 30px;
 }
 form {
   flex-direction: column;
   padding: 22px;
+}
+.submit-button {
+  width: 100%;
 }
 
 a {
