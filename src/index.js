@@ -9,7 +9,9 @@ function generateChallenge(event) {
     return;
   }
 
+  challengeElement.innerHTML = "";
   challengeElement.innerHTML = "Creating your kindness challenge...";
+
   submitButton.disabled = true;
   submitButton.value = "Creating your challenge...";
 
