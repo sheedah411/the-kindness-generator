@@ -72,9 +72,15 @@ submit-button {
 }
 
 .submit-button:hover {
-  background-color: #526b58;
+  background-color: #829982;
+  cursor: pointer;
   transform: translateY(-2px);
 }
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
 .challenge-box {
   padding: 25px;
   font-size: 18px;
