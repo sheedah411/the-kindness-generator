@@ -2,6 +2,12 @@ function generateChallenge(event) {
   event.preventDefault();
 
   let instructionsInput = document.querySelector("#userInput");
+  if (instructionsInput.value.trim() === "") {
+    document.querySelector("#challenge").innerHTML =
+      "Please tell us who you'd like to be kind to.";
+    return;
+  }
+
   let apiKey = "te4o013a479eb762903da5e536e66f2a";
   let context =
     "You are a creative and thoughtful kindness challenge generator. You create practical, meaningful and original acts of kindness that people can easily perform in everyday life.";
