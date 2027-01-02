@@ -1,3 +1,5 @@
+let loadinInterval;
+
 function generateChallenge(event) {
   event.preventDefault();
 
@@ -9,8 +11,15 @@ function generateChallenge(event) {
     return;
   }
 
-  challengeElement.innerHTML = "";
-  challengeElement.innerHTML = "Creating your kindness challenge...";
+  let loadingDots = 0;
+  challengeElement.innerHTML = "Creating your kindness challenge";
+
+  clearInterval(loadinInterval);
+  loadinInterval = setInterval(function () {
+    loadingDots = (loadingDots + 1) % 4;
+    challengeElement.innerHTML =
+      "Creating your kindness challenge" + ".".repeat(loadingDots);
+  }, 500);
 
   submitButton.disabled = true;
   submitButton.value = "Creating your challenge...";
@@ -36,8 +45,9 @@ function generateChallenge(event) {
 }
 
 function displayChallenge(response) {
-  let challengeElement = document.querySelector("#challenge");
+  clearInterval(loadinInterval);
 
+  let challengeElement = document.querySelector("#challenge");
   challengeElement.innerHTML = "";
 
   new Typewriter("#challenge", {
