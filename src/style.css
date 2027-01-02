@@ -89,6 +89,13 @@ submit-button {
   text-align: center;
   min-height: 30px;
 }
+.challenge-box p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #526b58;
+  margin: 0;
+}
+
 .challenge-box:empty {
   display: none;
 }
