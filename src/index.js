@@ -1,10 +1,10 @@
 function generateChallenge(event) {
   event.preventDefault();
 
-  let instructionsInput = document.querySelector("#userInput");
+  let instructionsInput = document.querySelector("#instructions");
+  let challengeInput = document.querySelector("#challenge");
   if (instructionsInput.value.trim() === "") {
-    document.querySelector("#challenge").innerHTML =
-      "Please tell us who you'd like to be kind to.";
+    challengeElement.innerHTML = "Please tell us who you'd like to be kind to.";
     return;
   }
 
